@@ -58,6 +58,7 @@ export function Navbar() {
 
   const scrollTo = (id: string) => {
     setMobileOpen(false)
+    window.dispatchEvent(new CustomEvent('portfolio:manual-nav'))
     const target = document.getElementById(id)
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })

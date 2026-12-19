@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
+import { AutoScrollController } from './components/AutoScrollController'
 import { CertificatesSection } from './components/CertificatesSection'
 import { ContactSection } from './components/ContactSection'
 import { CustomCursor } from './components/CustomCursor'
@@ -205,6 +206,9 @@ export default function App() {
           onTogglePlay={handleTogglePlay}
           onToggleMute={handleToggleMute}
         />
+
+        {/* Persistent floating Liquid Glass auto-scroll controller */}
+        <AutoScrollController entered={entered} />
       </div>
     </div>
   )
