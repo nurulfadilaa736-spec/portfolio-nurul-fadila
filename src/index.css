@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-deep-black: #080808;
+  --color-charcoal: #121212;
+  --color-dark-surface: #191919;
+  --color-crimson: #e50924;
+  --color-blood: #a80016;
+  --color-soft-white: #f5f5f5;
+  --color-muted-gray: #a1a1a1;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #080808;
+    color: #f5f5f5;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e50924, #6b0010);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff2a43, #a80016);
+  }
+}
+
+/* ===== LIQUID GLASS DARK RED SYSTEM ===== */
+.page-shell {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page-shell {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Fluid editorial type scale targeting laptop 1366px–1920px & mobile cleanly */
+.type-hero-name {
+  font-size: clamp(3.35rem, 6.2vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.type-section-title {
+  font-size: clamp(2.45rem, 4.1vw, 4.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.type-card-title {
+  font-size: clamp(1.38rem, 1.75vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.type-subheading {
+  font-size: clamp(1.15rem, 1.45vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.type-body {
+  font-size: clamp(1rem, 1.1vw, 1.16rem);
+  line-height: 1.75;
+}
+
+.type-meta {
+  font-size: clamp(0.75rem, 0.8vw, 0.82rem);
+  line-height: 1.4;
+}
+
+/* Vertical red scan line strictly behind portrait */
+.portrait-scanline {
+  animation: portraitScan 6.5s ease-in-out infinite;
+}
+
+@keyframes portraitScan {
+  0%,
+  100% {
+    transform: translateY(-10%);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(420%);
+    opacity: 0.65;
+  }
+}
+
+.orbit-spin-slow {
+  animation: orbitSpin 32s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 28, 30, 0.64) 0%,
+    rgba(16, 16, 18, 0.56) 55%,
+    rgba(20, 10, 12, 0.6) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(229, 9, 36, 0.08);
+}
+
+.liquid-glass-subtle {
+  background: linear-gradient(
+    145deg,
+    rgba(25, 25, 27, 0.52) 0%,
+    rgba(14, 14, 16, 0.48) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.liquid-glass-hover {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.liquid-glass-hover::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.065) 47%,
+    rgba(229, 9, 36, 0.09) 52%,
+    transparent 62%
+  );
+  transform: translateX(-70%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid-glass-hover:hover::before {
+  transform: translateX(70%);
+}
+
+.liquid-glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 9, 36, 0.45);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(229, 9, 36, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Specular rim border for showcase glass panels */
+.crimson-rim {
+  position: relative;
+}
+
+.crimson-rim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(229, 9, 36, 0.55) 38%,
+    rgba(255, 255, 255, 0.06) 66%,
+    rgba(168, 0, 22, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Text gradients */
+.crimson-text {
+  background: linear-gradient(100deg, #ff344b 0%, #e50924 52%, #a80016 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.liquid-silver-text {
+  background: linear-gradient(120deg, #ffffff 0%, #e5e5e5 55%, #b8b8b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft red light streak motion */
+.light-streak {
+  animation: streakDrift 14s ease-in-out infinite;
+}
+
+@keyframes streakDrift {
+  0%,
+  100% {
+    transform: translateX(-18%) rotate(-24deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(18%) rotate(-24deg);
+    opacity: 0.46;
+  }
+}
+
+.ambient-pulse {
+  animation: ambientPulse 9s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin-left: 5px;
+  vertical-align: -0.15em;
+  border-radius: 2px;
+  background: #e50924;
+  box-shadow: 0 0 12px rgba(229, 9, 36, 0.85);
+  animation: blinkCursor 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Hide native scrollbar for horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide native cursor only on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== SUBTLE REALISTIC SPIDER CSS ANIMATIONS ===== */
+.spider-sway-natural {
+  transform-origin: top center;
+  animation: spiderPendulum 8.8s ease-in-out infinite;
+}
+
+@keyframes spiderPendulum {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+.spider-legs-a {
+  transform-origin: 32px 30px;
+  animation: spiderStepA 0.48s ease-in-out infinite alternate;
+}
+
+.spider-legs-b {
+  transform-origin: 32px 30px;
+  animation: spiderStepB 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes spiderStepA {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes spiderStepB {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+
+.spider-walk-ltr {
+  animation: spiderWalkLTR var(--spider-dur, 26s) linear var(--spider-delay, 0s) infinite;
+}
+
+@keyframes spiderWalkLTR {
+  0% {
+    transform: translate3d(-44px, 0, 0) rotate(90deg);
+    opacity: 0.96;
+  }
+  30% {
+    transform: translate3d(28vw, -2px, 0) rotate(90deg);
+  }
+  36% {
+    transform: translate3d(28vw, -2px, 0) rotate(90deg);
+  }
+  68% {
+    transform: translate3d(66vw, 2px, 0) rotate(90deg);
+  }
+  74% {
+    transform: translate3d(66vw, 2px, 0) rotate(90deg);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 44px), 0, 0) rotate(90deg);
+    opacity: 0.96;
+  }
+}
+
+.spider-walk-rtl {
+  animation: spiderWalkRTL var(--spider-dur, 30s) linear var(--spider-delay, 0s) infinite;
+}
+
+@keyframes spiderWalkRTL {
+  0% {
+    transform: translate3d(calc(100vw + 44px), 0, 0) rotate(-90deg);
+    opacity: 0.94;
+  }
+  34% {
+    transform: translate3d(64vw, 2px, 0) rotate(-90deg);
+  }
+  40% {
+    transform: translate3d(64vw, 2px, 0) rotate(-90deg);
+  }
+  72% {
+    transform: translate3d(24vw, -2px, 0) rotate(-90deg);
+  }
+  78% {
+    transform: translate3d(24vw, -2px, 0) rotate(-90deg);
+  }
+  100% {
+    transform: translate3d(-44px, 0, 0) rotate(-90deg);
+    opacity: 0.94;
+  }
+}
+
+.spider-climb-ud {
+  animation: spiderClimbUD var(--spider-dur, 18s) ease-in-out var(--spider-delay, 0s) infinite;
+}
+
+@keyframes spiderClimbUD {
+  0% {
+    transform: translate3d(0, 10px, 0) rotate(180deg);
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(180deg);
+  }
+  44% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(180deg);
+  }
+  52% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(0deg);
+  }
+  84% {
+    transform: translate3d(0, 10px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 10px, 0) rotate(180deg);
+    opacity: 0.95;
+  }
+}
+
+.spider-drop-thread {
+  transform-origin: top center;
+  animation: spiderDropLine var(--spider-dur, 18s) ease-in-out var(--spider-delay, 0s) infinite;
+}
+
+@keyframes spiderDropLine {
+  0% {
+    transform: scaleY(0.18);
+    opacity: 0.85;
+  }
+  42% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  62% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0.18);
+    opacity: 0.85;
+  }
+}
+
+.spider-drop-body {
+  animation: spiderDropBody var(--spider-dur, 18s) ease-in-out var(--spider-delay, 0s) infinite;
+}
+
+@keyframes spiderDropBody {
+  0% {
+    transform: translate3d(0, calc(var(--spider-dist, 200px) * 0.18), 0) rotate(180deg);
+    opacity: 0.96;
+  }
+  42% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(180deg);
+    opacity: 0.96;
+  }
+  52% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(172deg);
+    opacity: 0.96;
+  }
+  62% {
+    transform: translate3d(0, var(--spider-dist, 200px), 0) rotate(180deg);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(0, calc(var(--spider-dist, 200px) * 0.18), 0) rotate(180deg);
+    opacity: 0.96;
+  }
+}
